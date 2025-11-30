@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark-navy: #0C2B4E;
+    --deep-blue: #1A3D64;
+    --teal-blue: #1D546C;
+    --light: #F4F4F4;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: url("https://media.gettyimages.com/id/91809142/video/video-background-supercell-thunderstorm-sea-storm-with-multiple-lightning-flashes.jpg?s=640x640&k=20&c=lGUSCJmHWzDmZ75tIScF4GNyGsa_KBvWHixzY1MVO08=") no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: var(--light);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.8s ease;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 0;
+}
+
+header, .container {
+    position: relative;
+    z-index: 2;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 1px;
+    animation: fadeSlide 0.8s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    animation: fadeUp 0.9s ease;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 12px;
+    border: 2px solid var(--teal-blue);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    color: var(--light);
+    transition: 0.3s ease;
+}
+
+.search-box input:focus {
+    border-color: var(--light);
+    transform: scale(1.02);
+}
+
+.search-box button {
+    padding: 12px 16px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 12px;
+    background: var(--teal-blue);
+    color: var(--light);
+    transition: 0.3s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.search-box button:hover {
+    background: var(--deep-blue);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.error {
+    color: #ff6b6b;
+    text-align: center;
+    margin: 12px 0;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeIn 0.4s forwards;
+}
+
+.weather-card {
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 22px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    transition: 0.4s ease;
+    transform: translateY(10px);
+    opacity: 0;
+    animation: cardReveal 0.9s ease forwards;
+}
+
+.weather-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.weather-card h2 {
+    font-size: 1.6rem;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.weather-info p {
+    margin: 10px 0;
+    font-size: 1.1rem;
+    opacity: 0;
+    animation: fadeInUp 0.9s forwards;
+}
+
+.weather-info p:nth-child(1) { animation-delay: 0.2s; }
+.weather-info p:nth-child(2) { animation-delay: 0.35s; }
+.weather-info p:nth-child(3) { animation-delay: 0.5s; }
+.weather-info p:nth-child(4) { animation-delay: 0.65s; }
+
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardReveal {
+    0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 2rem;
+    }
+}
